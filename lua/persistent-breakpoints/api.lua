@@ -23,14 +23,18 @@ F.toggle_breakpoint = function ()
 	F.breakpoints_changed_in_current_buffer()
 end
 
-F.set_conditional_breakpoint = function ()
-	require('dap').set_breakpoint(vim.fn.input('[Condition] > '));
-	F.breakpoints_changed_in_current_buffer()
+F.set_conditional_breakpoint = function()
+    vim.ui.input({ prompt = "[Condition] > " }, function(condition)
+        require("dap").set_breakpoint(condition)
+        F.breakpoints_changed_in_current_buffer()
+    end)
 end
 
 F.set_log_point = function()
-	require("dap").set_breakpoint(nil, nil, vim.fn.input("[Message] > "))
-	F.breakpoints_changed_in_current_buffer()
+    vim.ui.input({ prompt = "[Message] > " }, function(message)
+        require("dap").set_breakpoint(nil, nil, message)
+        F.breakpoints_changed_in_current_buffer()
+    end)
 end
 
 F.clear_all_breakpoints = function()
