@@ -6,6 +6,7 @@ config = {
 	perf_record = false,
 	on_load_breakpoint = nil,
 	always_reload = false,
+    input_opts = { win = { relative = "cursor", row = 1, col = 0 } },
 }
 
 return config

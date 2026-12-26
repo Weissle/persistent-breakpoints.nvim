@@ -45,7 +45,9 @@ keymap("n", "<YourKey3>", "<cmd>lua require('persistent-breakpoints.api').clear_
 keymap("n", "<YourKey4>", "<cmd>lua require('persistent-breakpoints.api').set_log_point()<cr>", opts)
 ```
 
-### **:PBToggleBreakpoint** 
+### Input prompts
+Conditions and log messages are read with `vim.ui.input`. Plugins such as [snacks.nvim](https://github.com/folke/snacks.nvim) (with `input` enabled) show a floating window instead of the cmdline. `input_opts` is passed to `vim.ui.input`. Its `win` table is specific to *snacks.nvim* so for a list of opts head over to their page
+### **:PBToggleBreakpoint**
 Like `:lua require('dap').toggle_breakpoint()`
 ### **:PBSetConditionalBreakpoint** 
 Like `:lua require('dap').set_breakpoint(vim.fn.input('[Condition] > '))`
