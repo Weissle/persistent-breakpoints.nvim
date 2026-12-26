@@ -24,14 +24,14 @@ F.toggle_breakpoint = function ()
 end
 
 F.set_conditional_breakpoint = function()
-    vim.ui.input({ prompt = "[Condition]: ", win = { relative = "cursor", row = 1, col = 0 } }, function(condition)
+    vim.ui.input(vim.tbl_extend('force', config.input_opts, { prompt = "[Condition]: " }), function(condition)
         require("dap").set_breakpoint(condition)
         F.breakpoints_changed_in_current_buffer()
     end)
 end
 
 F.set_log_point = function()
-    vim.ui.input({ prompt = "[Message]: ", win = { relative = "cursor", row = 1, col = 0 } }, function(message)
+    vim.ui.input(vim.tbl_extend('force', config.input_opts, { prompt = "[Message]: " }), function(message)
         require("dap").set_breakpoint(nil, nil, message)
         F.breakpoints_changed_in_current_buffer()
     end)
